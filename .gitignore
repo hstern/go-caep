@@ -1,0 +1,7 @@
+# Test / coverage artifacts
+coverage.out
+*.test
+*.out
+
+# Build output
+/dist/
