@@ -1,0 +1,8 @@
+{
+  "event_timestamp": 1615304991,
+  "initiating_entity": "user",
+  "fp_ua": "c5b1f8a0e2",
+  "acr": "phr",
+  "amr": ["pwd", "otp"],
+  "ext_id": "sess-9f3e2a"
+}
