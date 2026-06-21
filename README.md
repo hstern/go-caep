@@ -38,12 +38,70 @@ The following are deliberately out of scope and belong in dedicated libraries:
 go get github.com/hstern/go-caep
 ```
 
+## Quickstart
+
+### Receive: parse a SET into typed CAEP events
+
+A blank import registers every CAEP decoder with `go-secevent`. `Parse` takes the
+already-verified, base64url-decoded claims-set bytes; `Events.Typed` decodes a
+known event through the registry.
+
+```go
+import (
+	caep "github.com/hstern/go-caep"
+	secevent "github.com/hstern/go-secevent"
+	_ "github.com/hstern/go-caep" // registers the CAEP event decoders
+)
+
+set, err := secevent.Parse(payload)
+if err != nil {
+	return err
+}
+ev, ok, err := set.Events.Typed(caep.EventCredentialChange)
+switch {
+case err != nil:
+	return err // the payload was malformed for this event type
+case ok:
+	cc := ev.(caep.CredentialChange)
+	fmt.Println(cc.ChangeType, cc.CredentialType)
+default:
+	// no decoder registered for this URI: it stays raw and round-trips
+}
+```
+
+### Transmit: build a CAEP event into a SET
+
+`Put` marshals a typed event into a SET's `events` map under its event-type URI.
+The optional `Validate` enforces the CAEP required-field MUSTs before you send.
+
+```go
+e := caep.SessionRevoked{Base: caep.Base{
+	EventTimestamp:   secevent.NewNumericDate(time.Now()),
+	InitiatingEntity: caep.InitiatingEntityPolicy,
+}}
+if err := caep.Validate(e); err != nil {
+	return err
+}
+
+set := &secevent.SET{ /* iss, iat, jti, aud, sub_id … */ Events: secevent.Events{}}
+if err := caep.Put(set.Events, e); err != nil {
+	return err
+}
+payload, err := set.Encode() // claims-set bytes for a JOSE signer
+```
+
+Unrecognized members on any event are preserved as `json.RawMessage` and
+round-trip byte-stably, so an event from a newer CAEP profile survives a
+decode/encode cycle unchanged. See the
+[package examples](https://pkg.go.dev/github.com/hstern/go-caep#pkg-examples)
+for runnable versions.
+
 ## Status
 
-**Pre-release.** The public API is under construction toward the first tagged
-release, `v0.1.0`; as a `v0.x` series it may change per
-[SemVer](https://semver.org/) before `v1.0.0`. Runtime dependencies: the
-standard library plus `go-secevent` (which in turn uses `go-subjectid`).
+**`v0.1.0`** — the first tagged release. As a `v0.x` series, the public API may
+still change per [SemVer](https://semver.org/) before `v1.0.0`. Runtime
+dependencies: the standard library plus `go-secevent` (which in turn uses
+`go-subjectid`).
 
 ## License
 

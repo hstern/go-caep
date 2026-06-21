@@ -1,0 +1,5 @@
+{
+  "event_timestamp": 1615304991,
+  "initiating_entity": "policy",
+  "claims": { "role": "administrator", "trusted_device": false }
+}

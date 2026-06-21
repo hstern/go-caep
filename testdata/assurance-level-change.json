@@ -1,0 +1,8 @@
+{
+  "event_timestamp": 1615304991,
+  "initiating_entity": "policy",
+  "namespace": "NIST-AAL",
+  "current_level": "nist-aal2",
+  "previous_level": "nist-aal1",
+  "change_direction": "increase"
+}

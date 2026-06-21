@@ -1,0 +1,7 @@
+{
+  "event_timestamp": 1615304991,
+  "initiating_entity": "policy",
+  "reason_admin": { "en": "Device fell out of compliance with disk-encryption policy" },
+  "previous_status": "compliant",
+  "current_status": "not-compliant"
+}

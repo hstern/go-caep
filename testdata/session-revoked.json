@@ -1,0 +1,6 @@
+{
+  "event_timestamp": 1615304991,
+  "initiating_entity": "policy",
+  "reason_admin": { "en": "Policy revoked the subject's sessions" },
+  "reason_user": { "en": "We signed you out to keep your account safe" }
+}
